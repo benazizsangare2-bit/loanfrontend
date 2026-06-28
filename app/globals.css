@@ -1,26 +1,138 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brand-primary: #2563eb; /* blue-600 */
+  --color-brand-secondary: #06b6d4; /* cyan-500 */
+  --color-brand-light: #f8fafc; /* slate-50 */
+  --color-brand-dark: #0f172a; /* slate-900 */
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #f8fafc;
+  --foreground: #0f172a;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter, Arial, Helvetica, sans-serif);
+  @apply antialiased;
+}
+
+/* Unified card/panel styles */
+.glass-panel {
+  @apply bg-white border border-slate-200 shadow-sm rounded-xl;
+}
+
+.admin-panel {
+  @apply bg-white border border-slate-200 shadow-sm rounded-2xl;
+}
+
+.admin-panel-header {
+  @apply px-6 py-4 border-b border-slate-200;
+}
+
+.admin-panel-body {
+  @apply p-6;
+}
+
+/* Admin sidebar */
+.admin-sidebar {
+  @apply w-full md:w-64 bg-white border-r border-slate-200 flex flex-col;
+}
+
+.admin-sidebar-item {
+  @apply w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-slate-600 hover:bg-blue-50 hover:text-blue-700;
+}
+
+.admin-sidebar-item-active {
+  @apply bg-blue-600 text-white font-semibold hover:bg-blue-700 hover:text-white;
+}
+
+/* Admin status badges */
+.admin-badge-pending {
+  @apply px-2.5 py-1 text-xs font-semibold rounded-full border border-amber-200 bg-amber-50 text-amber-700;
+}
+
+.admin-badge-under_review {
+  @apply px-2.5 py-1 text-xs font-semibold rounded-full border border-blue-200 bg-blue-50 text-blue-700;
+}
+
+.admin-badge-approved {
+  @apply px-2.5 py-1 text-xs font-semibold rounded-full border border-emerald-200 bg-emerald-50 text-emerald-700;
+}
+
+.admin-badge-rejected {
+  @apply px-2.5 py-1 text-xs font-semibold rounded-full border border-red-200 bg-red-50 text-red-700;
+}
+
+.admin-badge-disbursed {
+  @apply px-2.5 py-1 text-xs font-semibold rounded-full border border-emerald-200 bg-emerald-50 text-emerald-700;
+}
+
+.admin-badge-draft {
+  @apply px-2.5 py-1 text-xs font-semibold rounded-full border border-slate-200 bg-slate-50 text-slate-600;
+}
+
+/* Admin buttons */
+.admin-btn-primary {
+  @apply inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs px-3.5 py-2 rounded-xl font-bold transition-all cursor-pointer disabled:opacity-50;
+}
+
+.admin-btn-secondary {
+  @apply inline-flex items-center gap-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs px-3.5 py-2 rounded-xl font-semibold transition-all cursor-pointer shadow-sm;
+}
+
+.admin-btn-success {
+  @apply inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs px-3.5 py-2 rounded-xl font-bold transition-all cursor-pointer disabled:opacity-50;
+}
+
+.admin-btn-danger {
+  @apply inline-flex items-center gap-1.5 bg-red-600 hover:bg-red-700 text-white text-xs px-3.5 py-2 rounded-xl font-bold transition-all cursor-pointer disabled:opacity-50;
+}
+
+/* Admin form inputs */
+.admin-input {
+  @apply block w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm;
+}
+
+.admin-select {
+  @apply block w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm;
+}
+
+/* Admin table */
+.admin-table-header {
+  @apply text-xs text-slate-500 bg-slate-50 uppercase;
+}
+
+.admin-table-row {
+  @apply border-b border-slate-200 hover:bg-slate-50 transition-colors;
+}
+
+.admin-table-cell {
+  @apply px-6 py-4;
+}
+
+/* Admin cards */
+.admin-card {
+  @apply bg-white border border-slate-200 shadow-sm rounded-2xl overflow-hidden;
+}
+
+/* Unified table styles */
+.table-base thead {
+  @apply text-xs text-slate-500 bg-slate-50 uppercase;
+}
+
+.table-base tbody tr {
+  @apply hover:bg-slate-50 transition-colors;
+}
+
+.table-base th,
+.table-base td {
+  @apply px-6 py-4;
+}
+
+/* Unified form input focus */
+.input-base {
+  @apply w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none transition-colors;
 }
