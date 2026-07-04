@@ -83,7 +83,11 @@ export default function RecordPaymentPage() {
   }, [params?.agreementId]);
 
   const totalPaid = payments.reduce((sum: number, p: any) => sum + Number(p.amount_paid || 0), 0);
-  const outstandingBalance = agreement ? Math.max(0, Number(agreement.total_repayment || 0) - totalPaid) : 0;
+  const outstandingBalance = schedule.length > 0
+    ? schedule
+        .filter(s => s.status !== "paid")
+        .reduce((sum: number, s: any) => sum + (Number(s.total_due || 0) - Number(s.paid_amount || 0)), 0)
+    : (agreement ? Math.max(0, Number(agreement.total_repayment || 0) - totalPaid) : 0);
   const remainingBalance = outstandingBalance;
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -173,6 +177,24 @@ export default function RecordPaymentPage() {
     );
   }
 
+  if (sessionExpired) {
+    return (
+      <div className="flex-1 p-6 flex items-center justify-center min-h-screen bg-slate-50">
+        <div className="text-center max-w-md">
+          <div className="mx-auto w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-4">
+            <FaExclamationTriangle className="h-8 w-8 text-red-500" />
+          </div>
+          <h3 className="text-xl font-bold text-slate-900 mb-2">Session Expired</h3>
+          <p className="text-slate-500 mb-6">Your session has expired. You will be redirected to the login page...</p>
+          <button onClick={() => router.push("/admin/login")}
+            className="px-6 py-3 rounded-xl font-medium bg-blue-600 text-white hover:bg-blue-700 transition-colors">
+            Go to Login
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   if (error || !agreement) {
     return (
       <div className="flex-1 p-6 flex items-center justify-center min-h-screen bg-slate-50">
@@ -194,22 +216,6 @@ export default function RecordPaymentPage() {
   return (
     <div className="flex-1 p-4 md:p-8 bg-slate-50 min-h-screen">
       <div className="max-w-6xl mx-auto space-y-6">
-
-        {sessionExpired && (
-          <div className="p-6 rounded-2xl border border-red-300 bg-red-100 text-red-800 text-sm flex items-center justify-between shadow-lg" role="alert">
-            <div className="flex items-center gap-3">
-              <FaExclamationTriangle className="text-red-600 h-5 w-5 flex-shrink-0" />
-              <div>
-                <p className="font-bold">Your session has expired. Please sign in again.</p>
-                <p className="text-xs mt-1 text-red-600">Redirecting to login page...</p>
-              </div>
-            </div>
-            <button onClick={() => router.push("/admin/login")}
-              className="px-4 py-2 rounded-xl text-xs font-bold bg-red-600 text-white hover:bg-red-700 transition-colors flex-shrink-0">
-              Sign In Now
-            </button>
-          </div>
-        )}
 
         {actionSuccess && (
           <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 text-sm flex items-center justify-between">

@@ -28,9 +28,8 @@ export default async function ApplyPage() {
           <p className="mt-1 text-slate-500 dark:text-slate-400">Please provide the details below to apply for a new loan.</p>
         </div>
         
-        <div className="glass-panel rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        
           <ApplicationWizard initialData={draftData} />
-        </div>
       </div>
     </div>
   );

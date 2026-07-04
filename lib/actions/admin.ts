@@ -476,7 +476,7 @@ export async function getAdminPaymentHistory(loanAgreementId: number) {
   try {
     const headers = await getStaffAuthHeaders();
     const res = await fetch(
-      `${API_BASE_URL}/loans/my-loans/${loanAgreementId}/payments`,
+      `${API_BASE_URL}/loans/admin/my-loans/${loanAgreementId}/payments`,
       {
         method: "GET",
         headers,

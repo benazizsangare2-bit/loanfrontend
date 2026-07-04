@@ -187,7 +187,7 @@ export default function ApplicationWizard({
 
   // Render Steps
   const renderStep1 = () => (
-    <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-500 ">
       <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6">
         Personal Information
       </h2>
