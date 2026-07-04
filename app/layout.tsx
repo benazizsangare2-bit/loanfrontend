@@ -71,7 +71,7 @@ export default async function RootLayout({
 
         {/* Simple Footer - hidden on admin routes */}
         <ConditionalNav>
-          <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-8">
+          <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-3">
             <div className="max-w-7xl mx-auto px-4 text-center text-sm text-slate-500">
               &copy; {new Date().getFullYear()} Julien Financial Services. All rights reserved.
             </div>

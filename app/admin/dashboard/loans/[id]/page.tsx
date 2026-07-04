@@ -11,14 +11,13 @@ import {
   getAdminPaymentHistory,
   getAdminSignatureStatus,
   getAdminSignedDocument,
-  recordPayment,
   disburseLoan,
 } from "@/lib/actions/admin";
 import {
   FaArrowLeft, FaSpinner, FaTimes, FaFileContract, FaCheck, FaCalendarAlt,
   FaUser, FaMoneyBillWave, FaPercentage, FaClock, FaInfoCircle,
   FaDownload, FaFileAlt, FaCashRegister, FaHistory, FaRegCheckCircle,
-  FaExclamationTriangle,
+  FaExclamationTriangle, FaExternalLinkAlt,
 } from "react-icons/fa";
 
 export default function AdminLoanDetailPage() {
@@ -39,17 +38,11 @@ export default function AdminLoanDetailPage() {
   const [actionError, setActionError] = useState("");
   const [sessionExpired, setSessionExpired] = useState(false);
 
-  const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [showSignedDocModal, setShowSignedDocModal] = useState(false);
   const [signedDocData, setSignedDocData] = useState<any>(null);
   const [showDisburseModal, setShowDisburseModal] = useState(false);
   const [disburseNotes, setDisburseNotes] = useState("");
-  const [paymentForm, setPaymentForm] = useState({
-    amount_paid: "",
-    payment_method: "Bank Transfer",
-    reference_number: "",
-    notes: "",
-  });
+
 
   const checkSessionExpired = (response: { success: boolean; status?: number }) => {
     if (response.status === 401) {
@@ -71,7 +64,7 @@ export default function AdminLoanDetailPage() {
       let agreementId = Number(id);
 
       const appRes = await getAdminApplicationDetails(agreementId);
-      if (checkSessionExpired(appRes)) return;
+      if (checkSessionExpired(appRes)) { setLoading(false); return; }
       if (appRes.success && appRes.data?.agreement_id) {
         agreementId = appRes.data.agreement_id;
       }
@@ -87,7 +80,7 @@ export default function AdminLoanDetailPage() {
 
       if (checkSessionExpired(agrRes) || checkSessionExpired(schedRes) || checkSessionExpired(nextRes) ||
           checkSessionExpired(feesRes) || checkSessionExpired(payRes) || checkSessionExpired(sigRes)) {
-        return;
+        setLoading(false); return;
       }
 
       if (agrRes.success) setAgreement(agrRes.data);
@@ -125,28 +118,6 @@ export default function AdminLoanDetailPage() {
       if (agrRes.success) setAgreement(agrRes.data);
     } else {
       setActionError(res.message || "Disbursement failed.");
-    }
-    setActionLoading(false);
-  };
-
-  const handleRecordPayment = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!agreement) return;
-    setActionLoading(true);
-    const res = await recordPayment(agreement.agreement_id, {
-      amount_paid: Number(paymentForm.amount_paid),
-      payment_method: paymentForm.payment_method,
-      reference_number: paymentForm.reference_number || undefined,
-      notes: paymentForm.notes || undefined,
-    });
-    if (res.success) {
-      setActionSuccess("Payment recorded.");
-      setShowPaymentModal(false);
-      setPaymentForm({ amount_paid: "", payment_method: "Bank Transfer", reference_number: "", notes: "" });
-      const [payRes] = await Promise.all([getAdminPaymentHistory(agreement.agreement_id)]);
-      if (payRes.success) setPayments(payRes.data as any[]);
-    } else {
-      setActionError(res.message || "Failed to record payment.");
     }
     setActionLoading(false);
   };
@@ -293,10 +264,10 @@ export default function AdminLoanDetailPage() {
             {(agreement.status === "disbursed" || agreement.status === "active") && (
               <>
                 <button
-                  onClick={() => setShowPaymentModal(true)}
+                  onClick={() => router.push(`/admin/dashboard/record-payments/${agreement.agreement_id}`)}
                   className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs px-3.5 py-2 rounded-xl transition-all font-bold cursor-pointer"
                 >
-                  <FaCashRegister /> Record Payment
+                  <FaCashRegister /> Record Payment <FaExternalLinkAlt className="h-2.5 w-2.5" />
                 </button>
                 <button
                   onClick={handleViewSignedDoc}
@@ -448,59 +419,6 @@ export default function AdminLoanDetailPage() {
         </SectionCard>
 
       </div>
-
-      {showPaymentModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden">
-            <div className="px-6 py-4 bg-white border-b border-slate-200 flex justify-between items-center">
-              <h3 className="font-bold text-slate-900">Record Payment</h3>
-              <button onClick={() => setShowPaymentModal(false)} className="text-slate-400 hover:text-slate-600"><FaTimes /></button>
-            </div>
-            <form onSubmit={handleRecordPayment} className="p-6 space-y-4">
-              <div>
-                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Amount Paid ($)</label>
-                <input type="number" required value={paymentForm.amount_paid}
-                  onChange={(e) => setPaymentForm({ ...paymentForm, amount_paid: e.target.value })}
-                  placeholder="e.g. 500"
-                  className="block w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm" />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Payment Method</label>
-                <select value={paymentForm.payment_method}
-                  onChange={(e) => setPaymentForm({ ...paymentForm, payment_method: e.target.value })}
-                  className="block w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm">
-                  <option value="Bank Transfer">Bank Transfer</option>
-                  <option value="Cash">Cash</option>
-                  <option value="Mobile Money">Mobile Money</option>
-                  <option value="Check">Check</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Reference Number</label>
-                <input type="text" value={paymentForm.reference_number}
-                  onChange={(e) => setPaymentForm({ ...paymentForm, reference_number: e.target.value })}
-                  placeholder="e.g. TXN987654321"
-                  className="block w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm" />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Notes</label>
-                <textarea value={paymentForm.notes} rows={2}
-                  onChange={(e) => setPaymentForm({ ...paymentForm, notes: e.target.value })}
-                  placeholder="Any extra details"
-                  className="block w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm" />
-              </div>
-              <div className="pt-2 flex justify-end gap-3">
-                <button type="button" onClick={() => setShowPaymentModal(false)}
-                  className="px-4 py-2.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-50 text-slate-700">Cancel</button>
-                <button type="submit" disabled={actionLoading}
-                  className="px-5 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-1.5">
-                  {actionLoading ? <FaSpinner className="animate-spin" /> : "Record Receipt"}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
 
       {showDisburseModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">

@@ -12,15 +12,17 @@ import {
   disburseLoan,
   recalculateLateFees,
   getAdminAgreements,
+  getLoansForPayment,
 } from "@/lib/actions/admin";
 import {
   FaClipboardList, FaFileContract, FaRegCheckCircle,
   FaCalculator, FaSignOutAlt, FaEye, FaCheck, FaTimes, FaSearch,
   FaSpinner, FaInfoCircle, FaExclamationTriangle,
-  FaUserPlus, FaFileSignature, FaClock,
+  FaUserPlus, FaFileSignature, FaClock, FaCashRegister, FaChartBar,
 } from "react-icons/fa";
+import ReportsTab from "./ReportsTab";
 
-type Tab = "applications" | "disbursements" | "loans" | "system" | "agreements";
+type Tab = "applications" | "disbursements" | "loans" | "system" | "agreements" | "record-payments" | "reports";
 
 export default function AdminDashboardPage() {
   const router = useRouter();
@@ -31,6 +33,7 @@ export default function AdminDashboardPage() {
   const [pendingApps, setPendingApps] = useState<any[]>([]);
   const [allApps, setAllApps] = useState<any[]>([]);
   const [agreements, setAgreements] = useState<any[]>([]);
+  const [loansForPayment, setLoansForPayment] = useState<any[]>([]);
 
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
@@ -76,18 +79,20 @@ export default function AdminDashboardPage() {
   };
 
   const refreshData = async () => {
-    const [pendingRes, allRes, agreementsRes] = await Promise.all([
+    const [pendingRes, allRes, agreementsRes, loansForPaymentRes] = await Promise.all([
       getPendingApplications(),
       getAllApplications(),
       getAdminAgreements(),
+      getLoansForPayment(),
     ]);
-    if (checkSessionExpired(pendingRes) || checkSessionExpired(allRes) || checkSessionExpired(agreementsRes)) {
+    if (checkSessionExpired(pendingRes) || checkSessionExpired(allRes) || checkSessionExpired(agreementsRes) || checkSessionExpired(loansForPaymentRes)) {
       redirectSessionExpired();
       return;
     }
     if (pendingRes.success) setPendingApps(pendingRes.data as any[]);
     if (allRes.success) setAllApps(allRes.data as any[]);
     if (agreementsRes.success) setAgreements(agreementsRes.data as any[]);
+    if (loansForPaymentRes.success) setLoansForPayment(loansForPaymentRes.data as any[]);
   };
 
   const handleLogout = async () => {
@@ -294,6 +299,35 @@ export default function AdminDashboardPage() {
           >
             <FaRegCheckCircle />
             <span>Active Loans Manager</span>
+          </button>
+
+          <button
+            onClick={() => { setActiveTab("record-payments"); }}
+            className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
+              activeTab === "record-payments"
+                ? "bg-blue-600 text-white font-semibold"
+                : "text-slate-600 hover:bg-blue-50 hover:text-blue-700"
+            }`}
+          >
+            <FaCashRegister />
+            <span>Record Payments</span>
+            {loansForPayment.length > 0 && (
+              <span className="ml-auto bg-emerald-50 text-emerald-600 text-xs font-bold px-2 py-0.5 rounded-full">
+                {loansForPayment.length}
+              </span>
+            )}
+          </button>
+
+          <button
+            onClick={() => { setActiveTab("reports"); }}
+            className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
+              activeTab === "reports"
+                ? "bg-blue-600 text-white font-semibold"
+                : "text-slate-600 hover:bg-blue-50 hover:text-blue-700"
+            }`}
+          >
+            <FaChartBar />
+            <span>Reports & Analytics</span>
           </button>
 
           <button
@@ -588,7 +622,76 @@ export default function AdminDashboardPage() {
           </div>
         )}
 
-        {/* Tab 4: Agreements */}
+        {/* Tab 4: Record Payments */}
+        {activeTab === "record-payments" && (
+          <div className="space-y-6">
+            <div>
+              <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Record Payments</h2>
+              <p className="text-sm text-slate-500">Select a loan to record a payment. Only disbursed and active loans with outstanding balances are shown.</p>
+            </div>
+
+            <div className="bg-white border border-slate-200 shadow-sm rounded-2xl overflow-hidden">
+              {loansForPayment.length > 0 ? (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm text-left">
+                    <thead className="text-xs text-slate-500 bg-slate-50 uppercase">
+                      <tr>
+                        <th className="px-6 py-4 font-semibold">Loan ID</th>
+                        <th className="px-6 py-4 font-semibold">Borrower</th>
+                        <th className="px-6 py-4 font-semibold">Loan Amount</th>
+                        <th className="px-6 py-4 font-semibold">Outstanding Balance</th>
+                        <th className="px-6 py-4 font-semibold">Next Due Date</th>
+                        <th className="px-6 py-4 font-semibold">Next Installment</th>
+                        <th className="px-6 py-4 font-semibold">Remaining</th>
+                        <th className="px-6 py-4 font-semibold">Status</th>
+                        <th className="px-6 py-4 text-right">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200">
+                      {loansForPayment.map((loan: any) => (
+                        <tr key={loan.agreement_id} className="hover:bg-slate-50 transition-colors">
+                          <td className="px-6 py-4 whitespace-nowrap text-slate-700 font-semibold font-mono text-xs">#{loan.agreement_id}</td>
+                          <td className="px-6 py-4 whitespace-nowrap font-medium text-slate-900">{loan.client_name}</td>
+                          <td className="px-6 py-4 whitespace-nowrap font-semibold text-slate-700">${Number(loan.approved_amount).toLocaleString()}</td>
+                          <td className="px-6 py-4 whitespace-nowrap font-bold text-slate-900">${Number(loan.outstanding_balance).toLocaleString()}</td>
+                          <td className="px-6 py-4 whitespace-nowrap text-slate-600">
+                            {loan.next_due_date ? new Date(loan.next_due_date).toLocaleDateString() : <span className="text-slate-400 italic">N/A</span>}
+                          </td>
+                          <td className="px-6 py-4 whitespace-nowrap font-semibold text-slate-700">
+                            ${Number(loan.next_installment_amount).toLocaleString()}
+                          </td>
+                          <td className="px-6 py-4 whitespace-nowrap text-slate-600">{loan.remaining_installments}</td>
+                          <td className="px-6 py-4 whitespace-nowrap">
+                            <span className={`px-2 py-0.5 text-[10px] font-bold rounded-full ${
+                              loan.status === "disbursed" ? "bg-emerald-50 text-emerald-700" : "bg-blue-50 text-blue-700"
+                            }`}>
+                              {loan.status ? loan.status.charAt(0).toUpperCase() + loan.status.slice(1) : "N/A"}
+                            </span>
+                          </td>
+                          <td className="px-6 py-4 whitespace-nowrap text-right">
+                            <button
+                              onClick={() => router.push(`/admin/dashboard/record-payments/${loan.agreement_id}`)}
+                              className="inline-flex items-center gap-1 bg-blue-600 hover:bg-blue-700 text-white text-xs px-3.5 py-2 rounded-lg font-bold transition-all cursor-pointer"
+                            >
+                              <FaCashRegister /> Record Payment
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <div className="p-12 text-center text-slate-400 italic">No loans eligible for payment recording at this time.</div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Tab 5: Reports & Analytics */}
+        {activeTab === "reports" && <ReportsTab />}
+
+        {/* Tab 6: Agreements */}
         {activeTab === "agreements" && (
           <div className="space-y-6">
             <div>
@@ -667,7 +770,7 @@ export default function AdminDashboardPage() {
           </div>
         )}
 
-        {/* Tab 5: Global Controls */}
+        {/* Tab 6: Global Controls */}
         {activeTab === "system" && (
           <div className="space-y-6">
             <div>

@@ -30,7 +30,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="flex-1 flex flex-col justify-center py-12 sm:px-6 lg:px-8 bg-slate-50 dark:bg-slate-950">
+    <div className="flex-1 flex flex-col justify-center py-5 sm:px-6 lg:px-8 bg-slate-50 dark:bg-slate-950">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <h2 className="mt-6 text-center text-3xl font-extrabold text-slate-900 dark:text-white">
           Create a new account
@@ -43,8 +43,7 @@ export default function RegisterPage() {
         </p>
       </div>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="glass-panel py-8 px-4 shadow sm:rounded-2xl sm:px-10">
+      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-xl">
           <form className="space-y-6" onSubmit={handleSubmit}>
             {error && (
               <div className="bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 p-3 rounded-lg text-sm">
@@ -141,7 +140,6 @@ export default function RegisterPage() {
               </button>
             </div>
           </form>
-        </div>
       </div>
     </div>
   );

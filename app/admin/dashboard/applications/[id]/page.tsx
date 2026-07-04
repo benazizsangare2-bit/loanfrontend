@@ -227,7 +227,7 @@ export default function AdminApplicationDetailPage() {
     if (!id) return;
     setLoading(true);
     const res = await getAdminApplicationDetails(Number(id));
-    if (redirectIfUnauthorized(res, router, { admin: true })) return;
+    if (redirectIfUnauthorized(res, router, { admin: true })) { setLoading(false); return; }
     if (res.success && res.data) {
       setApp(res.data);
       const rawAmount = res.data.amount_requested;

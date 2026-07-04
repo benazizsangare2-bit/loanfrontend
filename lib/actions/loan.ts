@@ -301,9 +301,9 @@ export async function getAgreementDocument(agreementId: number) {
     );
 
     if (!res.ok) {
-      if (res.status === 404) return { success: false, message: "Agreement not found." };
+      if (res.status === 404) return { success: false, status: 404, message: "Agreement not found." };
       const errorData = await res.json().catch(() => ({}));
-      return { success: false, message: errorData.message || "Failed to fetch agreement document" };
+      return { success: false, status: res.status, message: errorData.message || "Failed to fetch agreement document" };
     }
 
     const data = await res.json();

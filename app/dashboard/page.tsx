@@ -24,7 +24,7 @@ export default async function DashboardPage() {
   const userName = userRes.success && userRes.data ? userRes.data.name : "";
   const activeLoans = activeLoansRes.success && Array.isArray(activeLoansRes.data) ? activeLoansRes.data : [];
   const totalBorrowed = activeLoans.reduce((sum: number, loan: any) => sum + (loan.approved_amount || 0), 0);
-  const nextLoan = activeLoans.length > 0 ? activeLoans.find((l: any) => l.next_payment) || activeLoans[0] : null;
+  const nextLoan: any = activeLoans.length > 0 ? activeLoans.find((l: any) => l.next_payment) || activeLoans[0] : null;
   const nextPaymentAmount = nextLoan?.next_payment?.amount_due || 0;
   const nextPaymentDate = nextLoan?.next_payment?.due_date || null;
 

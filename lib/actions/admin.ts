@@ -508,6 +508,7 @@ export async function recordPayment(
     payment_method: string;
     reference_number?: string;
     notes?: string;
+    payment_date?: string;
   }
 ) {
   try {
@@ -658,6 +659,313 @@ export async function getAdminAgreementDetail(agreementId: number) {
     return { success: true, data };
   } catch (error) {
     console.error("getAdminAgreementDetail error:", error);
+    return { success: false, message: "Network error occurred." };
+  }
+}
+
+export async function getLoansForPayment() {
+  try {
+    const headers = await getStaffAuthHeaders();
+    const res = await fetch(`${API_BASE_URL}/loans/admin/loans-for-payment`, {
+      method: "GET",
+      headers,
+      cache: "no-store",
+    });
+
+    if (!res.ok) {
+      const errorData = await res.json().catch(() => ({}));
+      return {
+        success: false,
+        status: res.status,
+        message: errorData.detail || errorData.message || "Failed to fetch loans for payment",
+      };
+    }
+
+    const data = await res.json();
+    return { success: true, data: extractArray(data) };
+  } catch (error) {
+    console.error("getLoansForPayment error:", error);
+    return { success: false, message: "Network error occurred." };
+  }
+}
+
+export async function getStatisticsSummary() {
+  try {
+    const headers = await getStaffAuthHeaders();
+    const res = await fetch(`${API_BASE_URL}/loans/admin/statistics/summary`, {
+      method: "GET",
+      headers,
+      cache: "no-store",
+    });
+
+    if (!res.ok) {
+      const errorData = await res.json().catch(() => ({}));
+      return {
+        success: false,
+        status: res.status,
+        message: errorData.detail || "Failed to fetch statistics summary",
+      };
+    }
+
+    const data = await res.json();
+    return { success: true, data };
+  } catch (error) {
+    console.error("getStatisticsSummary error:", error);
+    return { success: false, message: "Network error occurred." };
+  }
+}
+
+export async function getStatusDistribution() {
+  try {
+    const headers = await getStaffAuthHeaders();
+    const res = await fetch(`${API_BASE_URL}/loans/admin/statistics/status-distribution`, {
+      method: "GET",
+      headers,
+      cache: "no-store",
+    });
+
+    if (!res.ok) {
+      const errorData = await res.json().catch(() => ({}));
+      return {
+        success: false,
+        status: res.status,
+        message: errorData.detail || "Failed to fetch status distribution",
+      };
+    }
+
+    const data = await res.json();
+    return { success: true, data: extractArray(data) };
+  } catch (error) {
+    console.error("getStatusDistribution error:", error);
+    return { success: false, message: "Network error occurred." };
+  }
+}
+
+export async function getMonthlyApplications(months: number = 12) {
+  try {
+    const headers = await getStaffAuthHeaders();
+    const res = await fetch(`${API_BASE_URL}/loans/admin/statistics/monthly-applications?months=${months}`, {
+      method: "GET",
+      headers,
+      cache: "no-store",
+    });
+
+    if (!res.ok) {
+      const errorData = await res.json().catch(() => ({}));
+      return {
+        success: false,
+        status: res.status,
+        message: errorData.detail || "Failed to fetch monthly applications",
+      };
+    }
+
+    const data = await res.json();
+    return { success: true, data: extractArray(data) };
+  } catch (error) {
+    console.error("getMonthlyApplications error:", error);
+    return { success: false, message: "Network error occurred." };
+  }
+}
+
+export async function getMonthlyDisbursements(months: number = 12) {
+  try {
+    const headers = await getStaffAuthHeaders();
+    const res = await fetch(`${API_BASE_URL}/loans/admin/statistics/monthly-disbursements?months=${months}`, {
+      method: "GET",
+      headers,
+      cache: "no-store",
+    });
+
+    if (!res.ok) {
+      const errorData = await res.json().catch(() => ({}));
+      return {
+        success: false,
+        status: res.status,
+        message: errorData.detail || "Failed to fetch monthly disbursements",
+      };
+    }
+
+    const data = await res.json();
+    return { success: true, data: extractArray(data) };
+  } catch (error) {
+    console.error("getMonthlyDisbursements error:", error);
+    return { success: false, message: "Network error occurred." };
+  }
+}
+
+export async function getMonthlyRepayments(months: number = 12) {
+  try {
+    const headers = await getStaffAuthHeaders();
+    const res = await fetch(`${API_BASE_URL}/loans/admin/statistics/monthly-repayments?months=${months}`, {
+      method: "GET",
+      headers,
+      cache: "no-store",
+    });
+
+    if (!res.ok) {
+      const errorData = await res.json().catch(() => ({}));
+      return {
+        success: false,
+        status: res.status,
+        message: errorData.detail || "Failed to fetch monthly repayments",
+      };
+    }
+
+    const data = await res.json();
+    return { success: true, data: extractArray(data) };
+  } catch (error) {
+    console.error("getMonthlyRepayments error:", error);
+    return { success: false, message: "Network error occurred." };
+  }
+}
+
+export async function getTopBorrowers(limit: number = 10) {
+  try {
+    const headers = await getStaffAuthHeaders();
+    const res = await fetch(`${API_BASE_URL}/loans/admin/statistics/top-borrowers?limit=${limit}`, {
+      method: "GET",
+      headers,
+      cache: "no-store",
+    });
+
+    if (!res.ok) {
+      const errorData = await res.json().catch(() => ({}));
+      return {
+        success: false,
+        status: res.status,
+        message: errorData.detail || "Failed to fetch top borrowers",
+      };
+    }
+
+    const data = await res.json();
+    return { success: true, data: extractArray(data) };
+  } catch (error) {
+    console.error("getTopBorrowers error:", error);
+    return { success: false, message: "Network error occurred." };
+  }
+}
+
+export async function getPortfolioSummary() {
+  try {
+    const headers = await getStaffAuthHeaders();
+    const res = await fetch(`${API_BASE_URL}/loans/admin/statistics/portfolio`, {
+      method: "GET",
+      headers,
+      cache: "no-store",
+    });
+
+    if (!res.ok) {
+      const errorData = await res.json().catch(() => ({}));
+      return {
+        success: false,
+        status: res.status,
+        message: errorData.detail || "Failed to fetch portfolio summary",
+      };
+    }
+
+    const data = await res.json();
+    return { success: true, data };
+  } catch (error) {
+    console.error("getPortfolioSummary error:", error);
+    return { success: false, message: "Network error occurred." };
+  }
+}
+
+export async function getAuditLogs(params?: { action?: string; start_date?: string; end_date?: string; skip?: number; limit?: number }) {
+  try {
+    const headers = await getStaffAuthHeaders();
+    const qp = new URLSearchParams();
+    if (params?.action) qp.append("action", params.action);
+    if (params?.start_date) qp.append("start_date", params.start_date);
+    if (params?.end_date) qp.append("end_date", params.end_date);
+    if (params?.skip != null) qp.append("skip", String(params.skip));
+    if (params?.limit != null) qp.append("limit", String(params.limit));
+    const query = qp.toString() ? `?${qp.toString()}` : "";
+    const res = await fetch(`${API_BASE_URL}/loans/admin/statistics/audit-logs${query}`, {
+      method: "GET",
+      headers,
+      cache: "no-store",
+    });
+
+    if (!res.ok) {
+      const errorData = await res.json().catch(() => ({}));
+      return {
+        success: false,
+        status: res.status,
+        message: errorData.detail || "Failed to fetch audit logs",
+      };
+    }
+
+    const data = await res.json();
+    return { success: true, data };
+  } catch (error) {
+    console.error("getAuditLogs error:", error);
+    return { success: false, message: "Network error occurred." };
+  }
+}
+
+export async function getPaymentsReport(params?: { status?: string; start_date?: string; end_date?: string; skip?: number; limit?: number }) {
+  try {
+    const headers = await getStaffAuthHeaders();
+    const qp = new URLSearchParams();
+    if (params?.status) qp.append("status", params.status);
+    if (params?.start_date) qp.append("start_date", params.start_date);
+    if (params?.end_date) qp.append("end_date", params.end_date);
+    if (params?.skip != null) qp.append("skip", String(params.skip));
+    if (params?.limit != null) qp.append("limit", String(params.limit));
+    const query = qp.toString() ? `?${qp.toString()}` : "";
+    const res = await fetch(`${API_BASE_URL}/loans/admin/reports/payments${query}`, {
+      method: "GET",
+      headers,
+      cache: "no-store",
+    });
+
+    if (!res.ok) {
+      const errorData = await res.json().catch(() => ({}));
+      return {
+        success: false,
+        status: res.status,
+        message: errorData.detail || "Failed to fetch payments report",
+      };
+    }
+
+    const data = await res.json();
+    return { success: true, data };
+  } catch (error) {
+    console.error("getPaymentsReport error:", error);
+    return { success: false, message: "Network error occurred." };
+  }
+}
+
+export async function getLoansReport(params?: { status?: string; start_date?: string; end_date?: string; skip?: number; limit?: number }) {
+  try {
+    const headers = await getStaffAuthHeaders();
+    const qp = new URLSearchParams();
+    if (params?.status) qp.append("status", params.status);
+    if (params?.start_date) qp.append("start_date", params.start_date);
+    if (params?.end_date) qp.append("end_date", params.end_date);
+    if (params?.skip != null) qp.append("skip", String(params.skip));
+    if (params?.limit != null) qp.append("limit", String(params.limit));
+    const query = qp.toString() ? `?${qp.toString()}` : "";
+    const res = await fetch(`${API_BASE_URL}/loans/admin/reports/loans${query}`, {
+      method: "GET",
+      headers,
+      cache: "no-store",
+    });
+
+    if (!res.ok) {
+      const errorData = await res.json().catch(() => ({}));
+      return {
+        success: false,
+        status: res.status,
+        message: errorData.detail || "Failed to fetch loans report",
+      };
+    }
+
+    const data = await res.json();
+    return { success: true, data };
+  } catch (error) {
+    console.error("getLoansReport error:", error);
     return { success: false, message: "Network error occurred." };
   }
 }
