@@ -259,11 +259,13 @@ export async function rejectApplication(
 
     if (!res.ok) {
       const errorData = await res.json().catch(() => ({}));
-      return {
-        success: false,
-        status: res.status,
-        message: errorData.detail || errorData.message || "Failed to reject application",
-      };
+      let message = errorData.message || "Failed to reject application";
+      if (typeof errorData.detail === "string") {
+        message = errorData.detail;
+      } else if (Array.isArray(errorData.detail)) {
+        message = errorData.detail.map((d: any) => d.msg).join("; ");
+      }
+      return { success: false, status: res.status, message };
     }
 
     const data = await res.json();
@@ -737,6 +739,32 @@ export async function getStatusDistribution() {
     return { success: true, data: extractArray(data) };
   } catch (error) {
     console.error("getStatusDistribution error:", error);
+    return { success: false, message: "Network error occurred." };
+  }
+}
+
+export async function getRejectionAnalysis() {
+  try {
+    const headers = await getStaffAuthHeaders();
+    const res = await fetch(`${API_BASE_URL}/loans/admin/statistics/rejection-analysis`, {
+      method: "GET",
+      headers,
+      cache: "no-store",
+    });
+
+    if (!res.ok) {
+      const errorData = await res.json().catch(() => ({}));
+      return {
+        success: false,
+        status: res.status,
+        message: errorData.detail || "Failed to fetch rejection analysis",
+      };
+    }
+
+    const data = await res.json();
+    return { success: true, data };
+  } catch (error) {
+    console.error("getRejectionAnalysis error:", error);
     return { success: false, message: "Network error occurred." };
   }
 }

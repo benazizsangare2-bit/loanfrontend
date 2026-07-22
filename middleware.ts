@@ -10,6 +10,7 @@ export function middleware(request: NextRequest) {
       const url = request.nextUrl.clone();
       url.pathname = "/login";
       url.searchParams.set("expired", "true");
+      url.searchParams.set("callbackUrl", pathname + request.nextUrl.search);
       return NextResponse.redirect(url);
     }
   }
@@ -20,6 +21,7 @@ export function middleware(request: NextRequest) {
       const url = request.nextUrl.clone();
       url.pathname = "/admin/login";
       url.searchParams.set("expired", "true");
+      url.searchParams.set("callbackUrl", pathname + request.nextUrl.search);
       return NextResponse.redirect(url);
     }
   }

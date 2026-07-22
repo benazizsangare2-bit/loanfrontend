@@ -3,20 +3,16 @@ import { API_BASE_URL } from "@/lib/api/config";
 
 export async function POST(request: NextRequest) {
   try {
-    const formData = await request.formData();
+    const incoming = await request.formData();
     const token = request.cookies.get("access_token")?.value;
-
-    const headers: Record<string, string> = {
-      Authorization: token ? `Bearer ${token}` : "",
-    };
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 30000);
 
     const res = await fetch(`${API_BASE_URL}/uploads/loan-document`, {
       method: "POST",
-      headers,
-      body: formData,
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+      body: incoming,
       signal: controller.signal,
     });
 
@@ -25,7 +21,7 @@ export async function POST(request: NextRequest) {
     if (!res.ok) {
       const errorData = await res.json().catch(() => ({}));
       return NextResponse.json(
-        { success: false, message: errorData.message || "Failed to upload document" },
+        { success: false, message: errorData.detail || errorData.message || "Failed to upload document" },
         { status: res.status },
       );
     }

@@ -12,14 +12,15 @@ import {
   getStatisticsSummary, getStatusDistribution, getMonthlyApplications,
   getMonthlyDisbursements, getMonthlyRepayments, getTopBorrowers,
   getPortfolioSummary, getAuditLogs, getPaymentsReport, getLoansReport,
+  getRejectionAnalysis,
 } from "@/lib/actions/admin";
 import {
   FaChartPie, FaChartLine, FaChartBar, FaDownload, FaFileExport,
   FaSpinner, FaExclamationTriangle, FaRegCheckCircle, FaUsers,
-  FaMoneyBillWave, FaHandHoldingUsd, FaPercentage,
+  FaMoneyBillWave, FaHandHoldingUsd, FaPercentage, FaTimes,
 } from "react-icons/fa";
 
-type ReportTab = "dashboard" | "payments" | "loans" | "audit";
+type ReportTab = "dashboard" | "payments" | "loans" | "audit" | "rejection";
 
 export default function ReportsTab() {
   const router = useRouter();
@@ -47,6 +48,7 @@ export default function ReportsTab() {
   const [paymentsReport, setPaymentsReport] = useState<any>(null);
   const [loansReport, setLoansReport] = useState<any>(null);
   const [auditLogs, setAuditLogs] = useState<any>(null);
+  const [rejectionAnalysis, setRejectionAnalysis] = useState<any>(null);
 
   const [reportSearchStatus, setReportSearchStatus] = useState("");
   const [reportStartDate, setReportStartDate] = useState("");
@@ -101,6 +103,10 @@ export default function ReportsTab() {
       const res = await getAuditLogs(params);
       if (checkSessionExpired(res)) return;
       if (res.success) setAuditLogs(res.data);
+    } else if (tab === "rejection") {
+      const res = await getRejectionAnalysis();
+      if (checkSessionExpired(res)) return;
+      if (res.success) setRejectionAnalysis(res.data);
     }
   };
 
@@ -161,6 +167,7 @@ export default function ReportsTab() {
     { label: "Active Loans", value: summary.total_active ?? 0, icon: FaChartPie, color: "bg-emerald-50 text-emerald-600 border-emerald-200" },
     { label: "Completed", value: summary.total_completed ?? 0, icon: FaRegCheckCircle, color: "bg-purple-50 text-purple-600 border-purple-200" },
     { label: "Defaulted", value: summary.total_defaulted ?? 0, icon: FaExclamationTriangle, color: "bg-red-50 text-red-600 border-red-200" },
+    { label: "Rejected", value: summary.total_rejected ?? 0, icon: FaTimes, color: "bg-rose-50 text-rose-600 border-rose-200" },
     { label: "Disbursed", value: formatCurrency(summary.total_amount_disbursed ?? 0), icon: FaMoneyBillWave, color: "bg-cyan-50 text-cyan-600 border-cyan-200" },
     { label: "Repaid", value: formatCurrency(summary.total_amount_repaid ?? 0), icon: FaHandHoldingUsd, color: "bg-green-50 text-green-600 border-green-200" },
     { label: "Outstanding", value: formatCurrency(summary.total_amount_outstanding ?? 0), icon: FaChartLine, color: "bg-amber-50 text-amber-600 border-amber-200" },
@@ -417,6 +424,16 @@ export default function ReportsTab() {
           >
             Audit Logs
           </button>
+          <button
+            onClick={() => loadReport("rejection")}
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+              activeReportTab === "rejection"
+                ? "bg-red-600 text-white"
+                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+            }`}
+          >
+            Rejection Analysis
+          </button>
         </div>
 
         {/* Payments Report */}
@@ -528,6 +545,92 @@ export default function ReportsTab() {
               </div>
             ) : (
               <p className="text-slate-400 italic text-sm text-center py-6">No loans found. Adjust filters and try again.</p>
+            )}
+          </div>
+        )}
+
+        {/* Rejection Analysis */}
+        {activeReportTab === "rejection" && rejectionAnalysis && (
+          <div>
+            <div className="grid grid-cols-2 gap-4 mb-4">
+              <div className="rounded-2xl border border-red-200 bg-red-50 p-4">
+                <span className="text-xs font-semibold uppercase tracking-wider text-red-600">Total Rejected</span>
+                <p className="text-2xl font-bold text-red-700 mt-1">{rejectionAnalysis.total_rejected ?? 0}</p>
+              </div>
+              <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
+                <span className="text-xs font-semibold uppercase tracking-wider text-amber-600">Total Amount Requested</span>
+                <p className="text-2xl font-bold text-amber-700 mt-1">{formatCurrency(rejectionAnalysis.total_rejected_amount ?? 0)}</p>
+              </div>
+            </div>
+
+            {rejectionAnalysis.reasons_distribution?.length > 0 && (
+              <div className="mb-6">
+                <h4 className="text-sm font-bold text-slate-700 mb-3">Rejection Reasons Breakdown</h4>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm text-left">
+                    <thead className="text-xs text-slate-500 bg-slate-50 uppercase">
+                      <tr>
+                        <th className="px-4 py-3 font-semibold">Reason</th>
+                        <th className="px-4 py-3 font-semibold">Count</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200">
+                      {rejectionAnalysis.reasons_distribution.map((r: any, i: number) => (
+                        <tr key={i} className="hover:bg-slate-50">
+                          <td className="px-4 py-3 text-slate-700">{r.reason}</td>
+                          <td className="px-4 py-3 font-semibold text-slate-700">{r.count}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {rejectionAnalysis.recent_rejections?.length > 0 && (
+              <div>
+                <div className="flex justify-between items-center mb-3">
+                  <h4 className="text-sm font-bold text-slate-700">Recent Rejections</h4>
+                  <button
+                    onClick={() => downloadCSV(rejectionAnalysis.recent_rejections, "recent-rejections")}
+                    className="inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs px-3 py-1.5 rounded-lg transition-colors"
+                  >
+                    <FaDownload /> CSV
+                  </button>
+                </div>
+                <div className="overflow-x-auto max-h-80 overflow-y-auto">
+                  <table className="w-full text-sm text-left">
+                    <thead className="text-xs text-slate-500 bg-slate-50 uppercase sticky top-0">
+                      <tr>
+                        <th className="px-4 py-3 font-semibold">ID</th>
+                        <th className="px-4 py-3 font-semibold">Applicant</th>
+                        <th className="px-4 py-3 font-semibold">Amount Requested</th>
+                        <th className="px-4 py-3 font-semibold">Rejection Reason</th>
+                        <th className="px-4 py-3 font-semibold">Review Notes</th>
+                        <th className="px-4 py-3 font-semibold">Reviewed By</th>
+                        <th className="px-4 py-3 font-semibold">Date</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200">
+                      {rejectionAnalysis.recent_rejections.map((app: any) => (
+                        <tr key={app.application_id} className="hover:bg-slate-50">
+                          <td className="px-4 py-3 text-slate-500 font-mono text-xs">#{app.application_id}</td>
+                          <td className="px-4 py-3 font-medium text-slate-900">{app.full_name || "N/A"}</td>
+                          <td className="px-4 py-3 text-slate-700">{formatCurrency(app.amount_requested ?? 0)}</td>
+                          <td className="px-4 py-3 text-red-700 text-xs max-w-xs">{app.rejection_reason}</td>
+                          <td className="px-4 py-3 text-slate-500 text-xs max-w-xs">{app.review_notes || "—"}</td>
+                          <td className="px-4 py-3 text-slate-600">{app.reviewed_by || "—"}</td>
+                          <td className="px-4 py-3 text-slate-500 text-xs">{app.reviewed_at ? new Date(app.reviewed_at).toLocaleDateString() : "—"}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {!rejectionAnalysis.reasons_distribution?.length && !rejectionAnalysis.recent_rejections?.length && (
+              <p className="text-slate-400 italic text-sm text-center py-6">No rejection data available.</p>
             )}
           </div>
         )}

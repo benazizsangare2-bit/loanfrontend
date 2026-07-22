@@ -84,7 +84,7 @@ export async function registerClient(formData: FormData) {
       const errorData = await res.json();
       return {
         success: false,
-        message: errorData.message || "Registration failed",
+        message: errorData.detail || errorData.message || "Registration failed",
       };
     }
 
@@ -111,7 +111,7 @@ export async function verifyOtp(formData: FormData) {
 
     if (!res.ok) {
       const errorData = await res.json();
-      return { success: false, message: errorData.message || "Invalid OTP" };
+      return { success: false, message: errorData.detail || errorData.message || "Invalid OTP" };
     }
 
     return { success: true };
@@ -135,7 +135,7 @@ export async function resendOtp(formData: FormData) {
       const errorData = await res.json();
       return {
         success: false,
-        message: errorData.message || "Failed to resend OTP",
+        message: errorData.detail || errorData.message || "Failed to resend OTP",
       };
     }
 
@@ -160,7 +160,7 @@ export async function forgotPassword(formData: FormData) {
       const errorData = await res.json();
       return {
         success: false,
-        message: errorData.message || "Failed to request password reset",
+        message: errorData.detail || errorData.message || "Failed to request password reset",
       };
     }
 
@@ -195,7 +195,7 @@ export async function resetPassword(formData: FormData) {
       const errorData = await res.json();
       return {
         success: false,
-        message: errorData.message || "Failed to reset password",
+        message: errorData.detail || errorData.message || "Failed to reset password",
       };
     }
 

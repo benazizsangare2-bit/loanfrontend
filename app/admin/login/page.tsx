@@ -22,7 +22,8 @@ function AdminLoginForm() {
     try {
       const res = await loginStaff(fd);
       if (res.success) {
-        router.push("/admin/dashboard");
+        const callbackUrl = searchParams.get("callbackUrl") || "/admin/dashboard";
+        router.push(callbackUrl);
       } else {
         setErrorMsg(res.message || "Invalid email or password.");
         setLoading(false);

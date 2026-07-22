@@ -32,7 +32,8 @@ function LoginForm() {
     const result = await loginClient(formData);
 
     if (result.success) {
-      router.push("/dashboard"); // Redirect to dashboard on success
+      const callbackUrl = searchParams.get("callbackUrl") || "/dashboard";
+      router.push(callbackUrl);
     } else {
       setError(result.message || "An unexpected error occurred");
       setIsLoading(false);

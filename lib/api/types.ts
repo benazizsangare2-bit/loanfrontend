@@ -175,7 +175,7 @@ export interface paths {
         put?: never;
         /**
          * Register Staff
-         * @description Register a new staff member (Admin only - should be protected)
+         * @description Register a new staff member (Admin only)
          */
         post: operations["register_staff_staff_auth_register_post"];
         delete?: never;
@@ -557,9 +557,49 @@ export interface paths {
         };
         /**
          * Get Repayment Schedule
-         * @description Get repayment schedule for a specific loan
+         * @description Get repayment schedule for a specific loan (client access)
          */
         get: operations["get_repayment_schedule_loans_my_loans__loan_agreement_id__schedule_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/loans/admin/my-loans/{loan_agreement_id}/schedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Admin Repayment Schedule
+         * @description Get repayment schedule for a specific loan (admin access)
+         */
+        get: operations["get_admin_repayment_schedule_loans_admin_my_loans__loan_agreement_id__schedule_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/loans/admin/my-loans/{loan_agreement_id}/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Admin Payment History
+         * @description Get payment history for a specific loan (admin access)
+         */
+        get: operations["get_admin_payment_history_loans_admin_my_loans__loan_agreement_id__payments_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -602,6 +642,286 @@ export interface paths {
          * @description Manually trigger late fee recalculation for all loans
          */
         post: operations["recalculate_all_late_fees_loans_admin_recalculate_late_fees_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/loans/admin/agreements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get All Agreements
+         * @description Get all loan agreements in the system (admin only)
+         */
+        get: operations["get_all_agreements_loans_admin_agreements_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/loans/admin/agreements/{agreement_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Admin Agreement Detail
+         * @description Get detailed single agreement terms, signatures, and schedule
+         */
+        get: operations["get_admin_agreement_detail_loans_admin_agreements__agreement_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/loans/admin/application/{application_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update Application Admin
+         * @description Update application fields partially as an administrator
+         */
+        patch: operations["update_application_admin_loans_admin_application__application_id__patch"];
+        trace?: never;
+    };
+    "/loans/admin/loans-for-payment": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Loans For Payment
+         * @description Get all loan agreements eligible for payment (status: disbursed or active) with computed balances
+         */
+        get: operations["get_loans_for_payment_loans_admin_loans_for_payment_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/loans/admin/statistics/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Statistics Summary
+         * @description Get overall dashboard summary statistics
+         */
+        get: operations["get_statistics_summary_loans_admin_statistics_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/loans/admin/statistics/status-distribution": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Status Distribution
+         * @description Get loan status distribution for charts
+         */
+        get: operations["get_status_distribution_loans_admin_statistics_status_distribution_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/loans/admin/statistics/monthly-applications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Monthly Applications
+         * @description Get monthly loan application counts
+         */
+        get: operations["get_monthly_applications_loans_admin_statistics_monthly_applications_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/loans/admin/statistics/monthly-disbursements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Monthly Disbursements
+         * @description Get monthly disbursed amounts
+         */
+        get: operations["get_monthly_disbursements_loans_admin_statistics_monthly_disbursements_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/loans/admin/statistics/monthly-repayments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Monthly Repayments
+         * @description Get monthly repayment amounts
+         */
+        get: operations["get_monthly_repayments_loans_admin_statistics_monthly_repayments_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/loans/admin/statistics/portfolio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Portfolio Summary
+         * @description Get portfolio performance metrics
+         */
+        get: operations["get_portfolio_summary_loans_admin_statistics_portfolio_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/loans/admin/statistics/top-borrowers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Top Borrowers
+         * @description Get top borrowers by repayment amount
+         */
+        get: operations["get_top_borrowers_loans_admin_statistics_top_borrowers_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/loans/admin/statistics/audit-logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Audit Logs
+         * @description Get audit logs with optional filters
+         */
+        get: operations["get_audit_logs_loans_admin_statistics_audit_logs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/loans/admin/reports/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Payments Report
+         * @description Get payments report with optional filters
+         */
+        get: operations["get_payments_report_loans_admin_reports_payments_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/loans/admin/reports/loans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Loans Report
+         * @description Get loans report with optional filters
+         */
+        get: operations["get_loans_report_loans_admin_reports_loans_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -742,6 +1062,17 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** ApproveRequest */
+        ApproveRequest: {
+            /** Approved Amount */
+            approved_amount?: number | null;
+            /** Interest Rate */
+            interest_rate?: number | null;
+            /** Duration Months */
+            duration_months?: number | null;
+            /** Approval Notes */
+            approval_notes?: string | null;
+        };
         /** Body_upload_loan_document_uploads_loan_document_post */
         Body_upload_loan_document_uploads_loan_document_post: {
             /** File */
@@ -771,6 +1102,8 @@ export interface components {
         /**
          * LoanApplicationResponse
          * @description Schema for loan application response.
+         *     Does NOT enforce Field constraints so existing DB records
+         *     with legacy invalid values won't crash the response.
          */
         LoanApplicationResponse: {
             /** Full Name */
@@ -793,11 +1126,8 @@ export interface components {
             residential_address?: string | null;
             /** City */
             city?: string | null;
-            /**
-             * Country
-             * @default DRC
-             */
-            country: string | null;
+            /** Country */
+            country?: string | null;
             /** Gps Location */
             gps_location?: string | null;
             /** Employment Status */
@@ -828,11 +1158,8 @@ export interface components {
             other_income_amount?: number | null;
             /** Monthly Expenses */
             monthly_expenses?: number | null;
-            /**
-             * Has Existing Loans
-             * @default false
-             */
-            has_existing_loans: boolean;
+            /** Has Existing Loans */
+            has_existing_loans?: boolean | null;
             /** Existing Loan Details */
             existing_loan_details?: string | null;
             /** Savings Balance */
@@ -849,18 +1176,12 @@ export interface components {
             duration_requested?: number | null;
             /** Preferred Repayment Method */
             preferred_repayment_method?: string | null;
-            /**
-             * Has Collateral
-             * @default false
-             */
-            has_collateral: boolean;
+            /** Has Collateral */
+            has_collateral?: boolean | null;
             /** Collateral Description */
             collateral_description?: string | null;
-            /**
-             * Has Guarantor
-             * @default false
-             */
-            has_guarantor: boolean;
+            /** Has Guarantor */
+            has_guarantor?: boolean | null;
             /** Guarantor Name */
             guarantor_name?: string | null;
             /** Guarantor Relationship */
@@ -892,28 +1213,28 @@ export interface components {
             /** Status */
             status: string;
             /** Reviewed By */
-            reviewed_by: string | null;
+            reviewed_by?: string | null;
             /** Review Notes */
-            review_notes: string | null;
+            review_notes?: string | null;
             /** Rejection Reason */
-            rejection_reason: string | null;
+            rejection_reason?: string | null;
             /**
              * Created At
              * Format: date-time
              */
             created_at: string;
             /** Updated At */
-            updated_at: string | null;
+            updated_at?: string | null;
             /** Submitted At */
-            submitted_at: string | null;
+            submitted_at?: string | null;
             /** Reviewed At */
-            reviewed_at: string | null;
+            reviewed_at?: string | null;
             /** Agreement Id */
             agreement_id?: number | null;
         };
         /**
          * LoanApplicationUpdate
-         * @description Schema for partial updates - all fields optional
+         * @description Schema for partial updates — all fields optional, with validation.
          */
         LoanApplicationUpdate: {
             /** Full Name */
@@ -924,6 +1245,10 @@ export interface components {
             date_of_birth?: string | null;
             /** National Id */
             national_id?: string | null;
+            /** Phone Number */
+            phone_number?: string | null;
+            /** Email Address */
+            email_address?: string | null;
             /** Marital Status */
             marital_status?: string | null;
             /** Number Of Dependents */
@@ -1085,6 +1410,8 @@ export interface components {
             reference_number?: string | null;
             /** Notes */
             notes?: string | null;
+            /** Payment Date */
+            payment_date?: string | null;
         };
         /** SignatureRequest */
         SignatureRequest: {
@@ -1095,22 +1422,6 @@ export interface components {
              * @description Must be True to accept
              */
             agreed_to_terms: boolean;
-        };
-        /** SignatureResponse */
-        SignatureResponse: {
-            /** Success */
-            success: boolean;
-            /** Message */
-            message: string;
-            /** Agreement Id */
-            agreement_id: number;
-            /**
-             * Signed At
-             * Format: date-time
-             */
-            signed_at: string;
-            /** Signature Id */
-            signature_id: number;
         };
         /**
          * StaffCreate
@@ -2060,19 +2371,18 @@ export interface operations {
     };
     approve_application_loans__application_id__approve_put: {
         parameters: {
-            query?: {
-                approved_amount?: number | null;
-                interest_rate?: number | null;
-                duration_months?: number | null;
-                approval_notes?: string | null;
-            };
+            query?: never;
             header?: never;
             path: {
                 application_id: number;
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApproveRequest"];
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {
@@ -2193,6 +2503,68 @@ export interface operations {
             };
         };
     };
+    get_admin_repayment_schedule_loans_admin_my_loans__loan_agreement_id__schedule_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                loan_agreement_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_admin_payment_history_loans_admin_my_loans__loan_agreement_id__payments_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                loan_agreement_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     record_payment_loans_loan_agreement__loan_agreement_id__record_payment_post: {
         parameters: {
             query?: never;
@@ -2244,6 +2616,413 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+        };
+    };
+    get_all_agreements_loans_admin_agreements_get: {
+        parameters: {
+            query?: {
+                skip?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown[];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_admin_agreement_detail_loans_admin_agreements__agreement_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                agreement_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_application_admin_loans_admin_application__application_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                application_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoanApplicationUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_loans_for_payment_loans_admin_loans_for_payment_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    get_statistics_summary_loans_admin_statistics_summary_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    get_status_distribution_loans_admin_statistics_status_distribution_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    get_monthly_applications_loans_admin_statistics_monthly_applications_get: {
+        parameters: {
+            query?: {
+                months?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_monthly_disbursements_loans_admin_statistics_monthly_disbursements_get: {
+        parameters: {
+            query?: {
+                months?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_monthly_repayments_loans_admin_statistics_monthly_repayments_get: {
+        parameters: {
+            query?: {
+                months?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_portfolio_summary_loans_admin_statistics_portfolio_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    get_top_borrowers_loans_admin_statistics_top_borrowers_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_audit_logs_loans_admin_statistics_audit_logs_get: {
+        parameters: {
+            query?: {
+                action?: string | null;
+                start_date?: string | null;
+                end_date?: string | null;
+                skip?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_payments_report_loans_admin_reports_payments_get: {
+        parameters: {
+            query?: {
+                status?: string | null;
+                start_date?: string | null;
+                end_date?: string | null;
+                skip?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_loans_report_loans_admin_reports_loans_get: {
+        parameters: {
+            query?: {
+                status?: string | null;
+                start_date?: string | null;
+                end_date?: string | null;
+                skip?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -2333,7 +3112,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SignatureResponse"];
+                    "application/json": unknown;
                 };
             };
             /** @description Validation Error */

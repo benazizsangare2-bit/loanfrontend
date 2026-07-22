@@ -19,7 +19,12 @@ interface FormInputProps {
   showPassword?: boolean;
   onTogglePassword?: () => void;
   error?: string;
+  helperText?: string;
   disabled?: boolean;
+  min?: number | string;
+  max?: number | string;
+  maxLength?: number;
+  pattern?: string;
 }
 
 export function FormInput({
@@ -36,7 +41,12 @@ export function FormInput({
   showPassword = false,
   onTogglePassword,
   error,
+  helperText,
   disabled = false,
+  min,
+  max,
+  maxLength,
+  pattern,
 }: FormInputProps) {
   const inputType = showPasswordToggle && showPassword ? 'text' : type;
 
@@ -64,6 +74,10 @@ export function FormInput({
           value={value}
           onChange={onChange}
           disabled={disabled}
+          min={min}
+          max={max}
+          maxLength={maxLength}
+          pattern={pattern}
           className={`appearance-none block w-full ${
             icon ? 'pl-10' : 'pl-3'
           } ${showPasswordToggle ? 'pr-10' : 'pr-3'} py-2 border ${
@@ -83,6 +97,9 @@ export function FormInput({
           </button>
         )}
       </div>
+      {helperText && !error && (
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{helperText}</p>
+      )}
       {error && <p className="mt-1 text-sm text-red-500">{error}</p>}
     </div>
   );
@@ -98,6 +115,7 @@ interface FormSelectProps {
   value?: string;
   onChange?: (e: React.ChangeEvent<HTMLSelectElement>) => void;
   error?: string;
+  helperText?: string;
   disabled?: boolean;
 }
 
@@ -111,6 +129,7 @@ export function FormSelect({
   value,
   onChange,
   error,
+  helperText,
   disabled = false,
 }: FormSelectProps) {
   return (
@@ -165,6 +184,9 @@ export function FormSelect({
           </svg>
         </div>
       </div>
+      {helperText && !error && (
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{helperText}</p>
+      )}
       {error && <p className="mt-1 text-sm text-red-500">{error}</p>}
     </div>
   );

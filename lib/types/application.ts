@@ -1,13 +1,10 @@
-/**
- * Loan Application Form Data Types
- * Used throughout the ApplicationWizard and related components
- */
-
 export interface PersonalInfo {
   full_name: string;
   national_id: string;
   gender: 'male' | 'female';
   date_of_birth: string;
+  phone_number: string;
+  email_address: string;
   marital_status: 'single' | 'married' | 'divorced' | 'widowed';
   number_of_dependents?: number;
 }
@@ -21,45 +18,55 @@ export interface AddressInfo {
 
 export interface EmploymentInfo {
   employment_status: 'employed' | 'self_employed' | 'unemployed';
-  // For employed
   employer_name?: string;
   job_title?: string;
   monthly_salary?: number;
   length_of_employment_years?: number;
-  // For self-employed
   business_name?: string;
   business_type?: string;
+  business_location?: string;
   monthly_business_income?: number;
   years_in_business?: number;
 }
 
 export interface FinancialInfo {
-  bank_name: string;
-  account_number: string;
-  account_type: 'savings' | 'checking' | 'other';
-  monthly_expenses?: number;
-  other_income?: number;
-  other_liabilities?: number;
+  monthly_income: number;
+  monthly_expenses: number;
+  other_income_sources?: string;
+  other_income_amount?: number;
+  savings_balance?: number;
+  has_existing_loans: boolean;
+  existing_loan_details?: string;
+  bank_name?: string;
+  bank_account_number?: string;
 }
 
 export interface LoanDetailsInfo {
+  amount_requested: number;
+  duration_requested: number;
   loan_purpose: string;
-  loan_amount: number;
-  loan_tenor: number; // months
+  preferred_repayment_method: 'bank_transfer' | 'mobile_money' | 'cash';
+  has_collateral: boolean;
+  collateral_description?: string;
 }
 
 export interface GuarantorInfo {
+  has_guarantor: boolean;
   guarantor_name?: string;
   guarantor_phone?: string;
   guarantor_relationship?: string;
   guarantor_address?: string;
+  guarantor_occupation?: string;
+  guarantor_id_number?: string;
 }
 
 export interface DocumentsInfo {
-  national_id_doc?: File | string;
-  proof_of_address_doc?: File | string;
-  salary_slip_doc?: File | string;
-  bank_statement_doc?: File | string;
+  national_id_document_path?: string;
+  proof_of_address_path?: string;
+  salary_slip_path?: string;
+  business_license_path?: string;
+  bank_statement_path?: string;
+  collateral_document_path?: string;
 }
 
 export interface ApplicationFormData
@@ -71,10 +78,10 @@ export interface ApplicationFormData
     GuarantorInfo,
     DocumentsInfo {
   application_id?: string;
+  status?: string;
   [key: string]: unknown;
 }
 
-// Type guards
 export function isValidPersonalInfo(data: unknown): data is PersonalInfo {
   if (typeof data !== 'object' || data === null) return false;
   const obj = data as any;
@@ -83,6 +90,8 @@ export function isValidPersonalInfo(data: unknown): data is PersonalInfo {
     typeof obj.national_id === 'string' &&
     ['male', 'female'].includes(obj.gender) &&
     typeof obj.date_of_birth === 'string' &&
+    typeof obj.phone_number === 'string' &&
+    typeof obj.email_address === 'string' &&
     ['single', 'married', 'divorced', 'widowed'].includes(obj.marital_status)
   );
 }

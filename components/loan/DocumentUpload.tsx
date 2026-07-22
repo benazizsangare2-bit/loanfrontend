@@ -21,13 +21,17 @@ interface DocumentTypeConfig {
   field: string;
   required: boolean;
   showIfEmployed?: boolean;
+  showIfSelfEmployed?: boolean;
+  showIfCollateral?: boolean;
 }
 
 const DOCUMENT_TYPES: DocumentTypeConfig[] = [
   { type: "national_id", label: "National ID Document", field: "national_id_document_path", required: true },
   { type: "proof_of_address", label: "Proof of Address", field: "proof_of_address_path", required: true },
   { type: "salary_slip", label: "Salary Slip", field: "salary_slip_path", required: false, showIfEmployed: true },
+  { type: "business_license", label: "Business License", field: "business_license_path", required: false, showIfSelfEmployed: true },
   { type: "bank_statement", label: "Bank Statement", field: "bank_statement_path", required: false },
+  { type: "collateral_document", label: "Collateral Document", field: "collateral_document_path", required: false, showIfCollateral: true },
 ];
 
 const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/jpg", "application/pdf"];
@@ -111,20 +115,25 @@ export default function DocumentUpload({
   formData,
   setFormData,
   employmentStatus,
+  hasCollateral,
 }: {
   applicationId: number | null;
   formData: any;
   setFormData: (updater: (prev: any) => any) => void;
   employmentStatus?: string;
+  hasCollateral?: boolean;
 }) {
   const [uploadStates, setUploadStates] = useState<Record<string, UploadState>>({});
   const [previewOpen, setPreviewOpen] = useState<{ type: string; index: number } | null>(null);
   const [dragOver, setDragOver] = useState<string | null>(null);
   const inputRefs = useRef<Record<string, HTMLInputElement | null>>({});
 
-  const visibleDocs = DOCUMENT_TYPES.filter(
-    (dt) => !dt.showIfEmployed || employmentStatus === "employed",
-  );
+  const visibleDocs = DOCUMENT_TYPES.filter((dt) => {
+    if (dt.showIfEmployed) return employmentStatus === "employed";
+    if (dt.showIfSelfEmployed) return employmentStatus === "self_employed";
+    if (dt.showIfCollateral) return hasCollateral === true;
+    return true;
+  });
 
   useEffect(() => {
     return () => {
